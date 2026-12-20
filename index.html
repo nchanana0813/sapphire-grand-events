@@ -16,10 +16,20 @@
 <div class="loading" id="loading">The Sapphire Grand</div>
 <script>
   // Address of the Google Apps Script web app (Event Details Form).
-  var FORM_URL = "https://script.google.com/macros/s/AKfycbz9sLClMpDHasSFvEFyfcY9S1ROCbY0sKNUcmgSQsbgiD8yVv6uHp3O1VYYw6EqSihW/exec";
+  // Woodbridge is the default. Deptford links add ?site=deptford (or venue=deptford).
+  var FORMS = {
+    woodbridge: "https://script.google.com/macros/s/AKfycbz9sLClMpDHasSFvEFyfcY9S1ROCbY0sKNUcmgSQsbgiD8yVv6uHp3O1VYYw6EqSihW/exec",
+    deptford: "https://script.google.com/macros/s/AKfycbwu34DslbThvEKhlnOXdYe6kqoK7fka8-eTtSUjXuSoZBomKkdNOLYocuFfX5Yeil7w/exec"
+  };
+  var qs = new URLSearchParams(window.location.search);
+  var site = (qs.get("site") || qs.get("venue") || "").toLowerCase();
+  var FORM_URL = FORMS[site] || FORMS.woodbridge;
+  qs.delete("site");
+  if (site === "deptford") qs.set("venue", "deptford");
+  var query = qs.toString() ? "?" + qs.toString() : "";
   var f = document.createElement("iframe");
   // Pass the client's personal link details through to the form.
-  f.src = FORM_URL + window.location.search + window.location.hash;
+  f.src = FORM_URL + query + window.location.hash;
   f.title = "Event Details";
   f.allow = "clipboard-write";
   f.onload = function () { document.getElementById("loading").style.display = "none"; };
