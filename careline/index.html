@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Meal and Delivery Care Line | The Sapphire Grand</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #F6F1E6; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+             font: 15px Georgia, serif; letter-spacing: 3px; color: #17403A; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="loading" id="loading">The Sapphire Grand</div>
+<script>
+  // Active Day Meal and Delivery Care Line (Google Apps Script web app, The Sapphire Grand Deptford).
+  // Each center's own link adds ?k=<code>; the code is passed through to the app.
+  var APP = "https://script.google.com/macros/s/AKfycbxhAdSENIhEikaliMZm5oDpLYZ_h0kpOqQtBfjaIiJSSnrO1hseApjvC7zMFsSR8hkc/exec";
+  var f = document.createElement("iframe");
+  f.src = APP + window.location.search + window.location.hash;
+  f.title = "Meal and Delivery Care Line";
+  f.allow = "clipboard-write";
+  f.onload = function () { document.getElementById("loading").style.display = "none"; };
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
